@@ -25,4 +25,6 @@ public partial class G
     /// <param name="timeout">The time to wait for a response from the server.</param>
     public IInventory EnsureInventory(int timeout = DEFAULT_LONG_TIMEOUT) =>
         _inventoryManager.GetInventoryAsync(timeout, Ct).GetAwaiter().GetResult();
+
+    public InventoryManager InventoryManager => _inventoryManager;
 }
